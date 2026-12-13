@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "title": "Innova 轨道交通线网图",
+    "gridSize": 24,
+    "lineWidth": 8,
+    "cornerRadius": 24,
+    "stationOuterDiameter": 24,
+    "stationInnerDiameter": 16,
+    "stationRingColor": "#000000",
+    "stationFill": "#FFFFFF",
+    "labelGap": 6,
+    "badgeDiameter": 24,
+    "badgeFontSize": 13,
+    "badgeTextColor": "#FFFFFF",
+    "palette": ["#0096FF", "#FF8000", "#00F900", "#FF2600"]
+  },
+  "stations": [
+    {
+      "id": "cen",
+      "name": "梣",
+      "pos": [0, 0],
+      "pos2": [1, 0],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "atelasi",
+      "name": "阿特拉斯",
+      "pos": [-3, -2],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "cengongyequ",
+      "name": "梣工业区",
+      "pos": [0, 4],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "kinokonomura",
+      "name": "キノコの村",
+      "pos": [-5, 6],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "fanxiang",
+      "name": "饭香",
+      "pos": [5, 4],
+      "label": { "dir": "righttop" }
+    },
+    {
+      "id": "kuyegang",
+      "name": "枯叶港",
+      "pos": [9, 4],
+      "label": { "dir": "righttop" }
+    },
+    {
+      "id": "xingsongzhan",
+      "name": "星凇站",
+      "pos": [14, 4],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "haituzhen",
+      "name": "海兔镇",
+      "pos": [19, 6],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "qingfengxiaozhu",
+      "name": "清风小筑",
+      "pos": [19, 8],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "waiqicheng",
+      "name": "外企城",
+      "pos": [-15, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "youwu",
+      "name": "油屋",
+      "pos": [-12, -8],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "zhaodi",
+      "name": "沼底",
+      "pos": [-9, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "heisenlindonghaian",
+      "name": "黑森林东海岸",
+      "pos": [-6, -8],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "mogudao",
+      "name": "蘑菇岛",
+      "pos": [-3, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "daxiangcheng",
+      "name": "大象城",
+      "pos": [0, -8],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "lingchuan",
+      "name": "陵川",
+      "pos": [3, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "yingzhoufu",
+      "name": "应州府",
+      "pos": [6.5, -6.5],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "daochengbei",
+      "name": "岛城北",
+      "pos": [8, -5],
+      "label": { "dir": "righttop" }
+    },
+    {
+      "id": "daocheng",
+      "name": "岛城",
+      "pos": [9, -3],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "gushan",
+      "name": "孤山",
+      "pos": [9, 6],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "huxinting",
+      "name": "湖心亭",
+      "pos": [9, 8],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "kakasong",
+      "name": "卡卡颂",
+      "pos": [10, 10],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "xingezhen",
+      "name": "信鸽镇",
+      "pos": [11.5, 11.5],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "chengbao",
+      "name": "城堡",
+      "pos": [13, 13],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "maimang",
+      "name": "麦芒",
+      "pos": [15, 14],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "fengguncao",
+      "name": "风滚草",
+      "pos": [19, 14],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "ninggemufu",
+      "name": "宁格姆福",
+      "pos": [-3, 3],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "fanxiangbei",
+      "name": "饭香北",
+      "pos": [4, 1],
+      "pos2": [5, 1],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "jiliyasi",
+      "name": "吉里亚斯",
+      "pos": [4, -1],
+      "label": { "dir": "right" }
+    },
+    {
+      "id": "nibacun",
+      "name": "泥巴村",
+      "pos": [4, -3],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "yanyu",
+      "name": "炎域",
+      "pos": [5, -5],
+      "label": { "dir": "topleft" }
+    },
+    {
+      "id": "foguangsi",
+      "name": "佛光寺",
+      "pos": [10, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "yuqi",
+      "name": "雨泣",
+      "pos": [13, -8],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "zuimenghongchen",
+      "name": "醉梦红尘",
+      "pos": [16, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "shilin",
+      "name": "石林",
+      "pos": [19, -8],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "liweitanzhichu",
+      "name": "利维坦之触",
+      "pos": [22, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "diguoxinggangdong",
+      "name": "帝国星港东",
+      "pos": [25, -8],
+      "pos2": [25, -9],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "weina",
+      "name": "维纳",
+      "pos": [29, -8],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "binglinghegu",
+      "name": "冰凌河谷",
+      "pos": [5, 6],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "dongshankou",
+      "name": "东山口",
+      "pos": [5, 8],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "sami",
+      "name": "萨米",
+      "pos": [5, 10],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "fufeng",
+      "name": "扶风",
+      "pos": [5, 12],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "qiantan",
+      "name": "浅滩",
+      "pos": [2, 14],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "shenhaizhenbei",
+      "name": "深海镇北",
+      "pos": [-1, 14],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "juzhao",
+      "name": "巨沼",
+      "pos": [-4, 14],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "xiliang",
+      "name": "西凉",
+      "pos": [-7, 14],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "hengnalanna",
+      "name": "恒纳兰那",
+      "pos": [-10, 14],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "yulin",
+      "name": "郁林",
+      "pos": [-13, 14],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "wangguobianjing",
+      "name": "王国边境",
+      "pos": [-16, 14],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "qiaomuzhen",
+      "name": "乔木镇",
+      "pos": [2, -5],
+      "label": { "dir": "left" }
+    },
+    {
+      "id": "waerdeng",
+      "name": "瓦尔登",
+      "pos": [11, -5],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "limingwan",
+      "name": "黎明湾",
+      "pos": [14, -5],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "qibeilindao",
+      "name": "齐贝林岛",
+      "pos": [17, -5],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "ningyupo",
+      "name": "凝雨坡",
+      "pos": [20, -5],
+      "label": { "dir": "top" }
+    },
+    {
+      "id": "fusheng",
+      "name": "浮生",
+      "pos": [23, -5],
+      "label": { "dir": "bottom" }
+    },
+    {
+      "id": "diguoxinggang",
+      "name": "帝国星港",
+      "pos": [27, -11],
+      "label": { "dir": "right" }
+    }
+  ],
+  "lines": [
+    {
+      "id": "line_1",
+      "number": "1",
+      "name": "1号线",
+      "color": "#0096FF",
+      "path": [
+        { "stationId": "atelasi" },
+        { "point": [0, -2] },
+        { "stationId": "cen" },
+        { "stationId": "cengongyequ" },
+        { "point": [0, 6] },
+        { "stationId": "kinokonomura" }
+      ]
+    },
+    {
+      "id": "line_2",
+      "number": "2",
+      "name": "2号线",
+      "color": "#FF8000",
+      "path": [
+        { "stationId": "cen" },
+        { "point": [1, 4] },
+        { "stationId": "fanxiang" },
+        { "stationId": "kuyegang" },
+        { "stationId": "xingsongzhan" },
+        { "point": [19, 4] },
+        { "stationId": "haituzhen" },
+        { "stationId": "qingfengxiaozhu" }
+      ]
+    },
+    {
+      "id": "line_3",
+      "number": "3",
+      "name": "3号线",
+      "color": "#00F900",
+      "path": [
+        { "stationId": "waiqicheng" },
+        { "stationId": "youwu" },
+        { "stationId": "zhaodi" },
+        { "stationId": "heisenlindonghaian" },
+        { "stationId": "mogudao" },
+        { "stationId": "daxiangcheng" },
+        { "stationId": "lingchuan" },
+        { "point": [5, -8]},
+        { "stationId": "yingzhoufu" },
+        { "stationId": "daochengbei" },
+        { "point": [9, -4]},
+        { "stationId": "daocheng" },
+        { "stationId": "kuyegang" },
+        { "stationId": "gushan" },
+        { "stationId": "huxinting" },
+        { "point": [9, 9]},
+        { "stationId": "kakasong" },
+        { "stationId": "xingezhen" },
+        { "stationId": "chengbao" },
+        { "point": [14, 14]},
+        { "stationId": "maimang" },
+        { "stationId": "fengguncao" }
+      ]
+    },
+    {
+      "id": "line_4",
+      "number": "4",
+      "name": "4号线",
+      "color": "#FF2600",
+      "path": [
+        { "stationId": "ninggemufu" },
+        { "point": [4, 3]},
+        { "stationId": "fanxiangbei" },
+        { "stationId": "jiliyasi" },
+        { "stationId": "nibacun" },
+        { "point": [4, -4]},
+        { "stationId": "yanyu" },
+        { "stationId": "yingzhoufu" },
+        { "point": [8, -8]},
+        { "stationId": "foguangsi" },
+        { "stationId": "yuqi" },
+        { "stationId": "zuimenghongchen" },
+        { "stationId": "shilin" },
+        { "stationId": "liweitanzhichu" },
+        { "stationId": "diguoxinggangdong" },
+        { "stationId": "weina" }
+      ]
+    },
+    {
+      "id": "line_9",
+      "number": "9",
+      "name": "9号线",
+      "color": "#9437FF",
+      "path": [
+        { "stationId": "fanxiangbei" },
+        { "stationId": "fanxiang" },
+        { "stationId": "binglinghegu" },
+        { "stationId": "dongshankou" },
+        { "stationId": "sami" },
+        { "stationId": "fufeng" },
+        { "point": [5, 14]},
+        { "stationId": "qiantan" },
+        { "stationId": "shenhaizhenbei" },
+        { "stationId": "juzhao" },
+        { "stationId": "xiliang" },
+        { "stationId": "hengnalanna" },
+        { "stationId": "yulin" },
+        { "stationId": "wangguobianjing" }
+      ]
+    },
+    {
+      "id": "line_10",
+      "number": "10",
+      "name": "10号线",
+      "color": "#D6CC42",
+      "path": [
+        { "stationId": "qiaomuzhen" },
+        { "stationId": "yanyu" },
+        { "stationId": "daochengbei" },
+        { "stationId": "waerdeng" },
+        { "stationId": "limingwan" },
+        { "stationId": "qibeilindao" },
+        { "stationId": "ningyupo" },
+        { "stationId": "fusheng" }
+      ]
+    },
+    {
+      "id": "line_dgxg",
+      "number": "D",
+      "name": "帝国星港线",
+      "color": "#9B95BC",
+      "path": [
+        { "stationId": "diguoxinggangdong" },
+        { "point": [27, -9]},
+        { "stationId": "diguoxinggang" }
+      ]
+    }
+  ],
+  "badges": [
+    { "lineId": "line_1", "pos": [0, 7] },
+    { "lineId": "line_2", "pos": [19, 3] },
+    { "lineId": "line_3", "pos": [-15, -6] },
+    { "lineId": "line_4", "pos": [29, -6] },
+    { "lineId": "line_9", "pos": [6, 14] },
+    { "lineId": "line_10", "pos": [25, -5] }
+  ]
+}

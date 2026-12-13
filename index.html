@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIALHAMMER 轨道交通线网图</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", Roboto, sans-serif;
+      background: #FFFFFF;
+      color: #000000;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+    #map-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #map-canvas:active { cursor: grabbing; }
+
+    /* 站名：黑色文字，白色描边保证压线时仍可读 */
+    .station-label {
+      font-size: 14px;
+      font-weight: 600;
+      fill: #000000;
+      paint-order: stroke;
+      stroke: #FFFFFF;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .panel {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid #E5E5E5;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    #legend {
+      top: 16px;
+      left: 16px;
+      padding: 14px 16px;
+      min-width: 210px;
+    }
+    #legend h1 { font-size: 15px; margin-bottom: 10px; }
+    .line-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .line-swatch {
+      width: 22px;
+      height: 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    #symbol-legend {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #EFEFEF;
+    }
+    .symbol-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #444444;
+      margin-bottom: 4px;
+    }
+    .symbol-item svg { flex-shrink: 0; display: block; }
+
+    #controls {
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+    }
+    #controls button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #E5E5E5;
+      border-radius: 7px;
+      background: #FFFFFF;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #controls button:hover { background: #F5F5F5; }
+
+    /* 调试模式：点击空白处后显示吸附到的格点坐标 */
+    #cell-readout {
+      left: 16px;
+      bottom: 16px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      display: none;
+      pointer-events: none;
+    }
+    #cell-readout.show { display: block; }
+
+    #inspector {
+      right: 16px;
+      top: 16px;
+      width: 270px;
+      padding: 16px;
+      display: none;
+    }
+    #inspector.open { display: block; }
+    #inspector h2 { font-size: 16px; margin-bottom: 6px; }
+    .coords-box {
+      background: #F5F5F5;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-btn {
+      border: none;
+      background: #000000;
+      color: #FFFFFF;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .desc { font-size: 13px; color: #444444; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <svg id="map-canvas"></svg>
+
+  <div id="legend" class="panel">
+    <h1 id="map-title">加载中...</h1>
+    <div id="line-list"></div>
+    <div id="symbol-legend"></div>
+  </div>
+
+  <div id="inspector" class="panel">
+    <h2 id="st-name"></h2>
+    <div class="coords-box">
+      <span id="st-coords"></span>
+      <button id="copy-tp" class="copy-btn">复制 TP</button>
+    </div>
+    <p id="st-desc" class="desc"></p>
+  </div>
+
+  <div id="controls" class="panel">
+    <button id="btn-in" title="放大">+</button>
+    <button id="btn-out" title="缩小">−</button>
+    <button id="btn-reset" title="重置视角">⟲</button>
+  </div>
+
+  <div id="cell-readout" class="panel"></div>
+
+  <script type="module">
+    import { MetroMapEngine } from "./metro-engine.js";
+
+    const params = new URLSearchParams(location.search);
+    const debug = params.get("debug") === "1";
+    const watch = params.get("watch") === "1";
+
+    const svgEl = document.getElementById("map-canvas");
+    const engine = new MetroMapEngine(svgEl, {
+      debug,
+      onSelectStation: (st) => {
+        document.getElementById("st-name").textContent = st.name;
+        const [x, y, z] = st.mcCoords || [0, 64, 0];
+        const tpCmd = `/tp @p ${x} ${y} ${z}`;
+        document.getElementById("st-coords").textContent = `${x}, ${y}, ${z}`;
+        document.getElementById("st-desc").textContent = st.description || "暂无车站说明。";
+        const copyBtn = document.getElementById("copy-tp");
+        copyBtn.onclick = () => navigator.clipboard?.writeText(tpCmd);
+        document.getElementById("inspector").classList.add("open");
+      },
+      // 仅 ?debug=1 时会被调用：点击空白处显示吸附到的整数格点
+      onPickCell: ([cx, cy]) => {
+        const el = document.getElementById("cell-readout");
+        el.textContent = `[${cx}, ${cy}]`;
+        el.classList.add("show");
+      }
+    });
+
+    svgEl.addEventListener("click", () => {
+      document.getElementById("inspector").classList.remove("open");
+    });
+
+    /** 图例中的车站符号：与地图使用同一套环形参数 */
+    function renderSymbolLegend(meta, lineColor) {
+      const outer = Number(meta?.stationOuterDiameter) || 24;
+      const inner = Number(meta?.stationInnerDiameter) || 16;
+      const r = (outer + inner) / 4;
+      const sw = (outer - inner) / 2;
+      const ringColor = meta?.stationRingColor || "#000000";
+      const size = outer + 4;
+      const c = size / 2;
+
+      const symbol = (stroke, text) => `
+        <div class="symbol-item">
+          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+            <circle cx="${c}" cy="${c}" r="${r}" fill="${meta?.stationFill || "#FFFFFF"}"
+              stroke="${stroke}" stroke-width="${sw}" />
+          </svg>
+          <span>${text}</span>
+        </div>`;
+
+      document.getElementById("symbol-legend").innerHTML =
+        symbol(lineColor, "普通车站") + symbol(ringColor, "换乘站");
+    }
+
+    let lastRaw = "";
+    async function loadMap(isInitial = false) {
+      const res = await fetch(`./metro-data.json?t=${Date.now()}`, { cache: "no-store" });
+      const raw = await res.text();
+      if (raw === lastRaw) return;
+      lastRaw = raw;
+
+      const data = JSON.parse(raw);
+      document.getElementById("map-title").textContent = data.meta?.title || "轨道交通线网图";
+      document.title = data.meta?.title || "TRIALHAMMER 轨道交通线网图";
+
+      const palette = data.meta?.palette || [];
+      const listEl = document.getElementById("line-list");
+      listEl.innerHTML = "";
+      (data.lines || []).forEach((l, i) => {
+        const color = l.color || palette[i % (palette.length || 1)] || "#333333";
+        const row = document.createElement("div");
+        row.className = "line-item";
+        row.innerHTML = `<span class="line-swatch" style="background:${color}"></span><span>${l.name}</span>`;
+        listEl.appendChild(row);
+      });
+
+      const firstLineColor =
+        data.lines?.[0]?.color || palette[0] || "#0096FF";
+      renderSymbolLegend(data.meta, firstLineColor);
+
+      engine.render(data);
+      if (isInitial) {
+        engine.fitView();
+      }
+    }
+
+    document.getElementById("btn-in").onclick = () => engine.zoomBy(1.2);
+    document.getElementById("btn-out").onclick = () => engine.zoomBy(0.8);
+    document.getElementById("btn-reset").onclick = () => engine.fitView();
+
+    await loadMap(true);
+    if (watch) {
+      setInterval(() => loadMap(false), 1000);
+    }
+  </script>
+</body>
+</html>
