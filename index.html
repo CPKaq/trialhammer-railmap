@@ -49,10 +49,29 @@
     #legend {
       top: 16px;
       left: 16px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       min-width: 210px;
     }
-    #legend h1 { font-size: 15px; margin-bottom: 10px; }
+    .legend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .legend-title { font-size: 15px; font-weight: 600; }
+    .chevron { flex-shrink: 0; color: #888888; transition: transform 0.15s ease; }
+    #legend.collapsed { min-width: 0; }
+    #legend.collapsed .chevron { transform: rotate(-90deg); }
+    #legend.collapsed .legend-body { display: none; }
+    .legend-body { margin-top: 10px; }
     .line-item {
       display: flex;
       align-items: center;
@@ -149,9 +168,17 @@
   <svg id="map-canvas"></svg>
 
   <div id="legend" class="panel">
-    <h1 id="map-title">加载中...</h1>
-    <div id="line-list"></div>
-    <div id="symbol-legend"></div>
+    <button id="legend-toggle" class="legend-head" aria-expanded="true" aria-controls="legend-body" title="折叠 / 展开图例">
+      <span id="map-title" class="legend-title">加载中...</span>
+      <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <div id="legend-body" class="legend-body">
+      <div id="line-list"></div>
+      <div id="symbol-legend"></div>
+    </div>
   </div>
 
   <div id="inspector" class="panel">
@@ -178,12 +205,15 @@
     const debug = params.get("debug") === "1";
     const watch = params.get("watch") === "1";
 
+    // 未填写 mcCoords 时显示的占位坐标（明显无意义，后续可据此判断「未填写」）
+    const PLACEHOLDER_COORDS = [9999, 9999, 9999];
+
     const svgEl = document.getElementById("map-canvas");
     const engine = new MetroMapEngine(svgEl, {
       debug,
       onSelectStation: (st) => {
         document.getElementById("st-name").textContent = st.name;
-        const [x, y, z] = st.mcCoords || [0, 64, 0];
+        const [x, y, z] = st.mcCoords || PLACEHOLDER_COORDS;
         const tpCmd = `/tp @p ${x} ${y} ${z}`;
         document.getElementById("st-coords").textContent = `${x}, ${y}, ${z}`;
         document.getElementById("st-desc").textContent = st.description || "暂无车站说明。";
@@ -197,6 +227,31 @@
         el.textContent = `[${cx}, ${cy}]`;
         el.classList.add("show");
       }
+    });
+
+    // 图例折叠：状态存本地，下次打开保持
+    const legendEl = document.getElementById("legend");
+    const legendToggle = document.getElementById("legend-toggle");
+    const LEGEND_KEY = "railmap.legendCollapsed";
+
+    function setLegendCollapsed(collapsed) {
+      legendEl.classList.toggle("collapsed", collapsed);
+      legendToggle.setAttribute("aria-expanded", String(!collapsed));
+      try {
+        localStorage.setItem(LEGEND_KEY, collapsed ? "1" : "0");
+      } catch (err) {
+        /* 隐私模式下 localStorage 不可用，忽略 */
+      }
+    }
+
+    try {
+      setLegendCollapsed(localStorage.getItem(LEGEND_KEY) === "1");
+    } catch (err) {
+      /* 同上 */
+    }
+
+    legendToggle.addEventListener("click", () => {
+      setLegendCollapsed(!legendEl.classList.contains("collapsed"));
     });
 
     svgEl.addEventListener("click", () => {
