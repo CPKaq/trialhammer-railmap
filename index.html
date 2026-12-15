@@ -152,13 +152,16 @@
       justify-content: space-between;
       align-items: center;
     }
-    .copy-btn {
+    .map-btn {
       border: none;
       background: #000000;
       color: #FFFFFF;
       padding: 4px 8px;
       border-radius: 4px;
       font-size: 11px;
+      line-height: 1.4;
+      text-decoration: none;
+      display: inline-block;
       cursor: pointer;
     }
     .desc { font-size: 13px; color: #444444; line-height: 1.5; }
@@ -183,9 +186,9 @@
 
   <div id="inspector" class="panel">
     <h2 id="st-name"></h2>
-    <div class="coords-box">
+    <div id="coords-box" class="coords-box">
       <span id="st-coords"></span>
-      <button id="copy-tp" class="copy-btn">复制 TP</button>
+      <a id="open-map" class="map-btn" target="_blank" rel="noopener noreferrer">地图</a>
     </div>
     <p id="st-desc" class="desc"></p>
   </div>
@@ -205,20 +208,31 @@
     const debug = params.get("debug") === "1";
     const watch = params.get("watch") === "1";
 
-    // 未填写 mcCoords 时显示的占位坐标（明显无意义，后续可据此判断「未填写」）
-    const PLACEHOLDER_COORDS = [9999, 9999, 9999];
+    // 网页地图地址：{x},{y},{z} 由车站坐标填入
+    const MAP_URL = "https://map.hammer.moe/innova#world;flat;{x},{y},{z};3";
 
     const svgEl = document.getElementById("map-canvas");
     const engine = new MetroMapEngine(svgEl, {
       debug,
       onSelectStation: (st) => {
         document.getElementById("st-name").textContent = st.name;
-        const [x, y, z] = st.mcCoords || PLACEHOLDER_COORDS;
-        const tpCmd = `/tp @p ${x} ${y} ${z}`;
-        document.getElementById("st-coords").textContent = `${x}, ${y}, ${z}`;
+
+        const coords = Array.isArray(st.mcCoords) && st.mcCoords.length === 3 ? st.mcCoords : null;
+        const coordsBox = document.getElementById("coords-box");
+        if (coords) {
+          const [x, y, z] = coords;
+          document.getElementById("st-coords").textContent = `${x}, ${y}, ${z}`;
+          document.getElementById("open-map").href = MAP_URL
+            .replace("{x}", x)
+            .replace("{y}", y)
+            .replace("{z}", z);
+          coordsBox.style.display = "flex";
+        } else {
+          // 没填坐标时整栏隐藏，不显示占位值
+          coordsBox.style.display = "none";
+        }
+
         document.getElementById("st-desc").textContent = st.description || "暂无车站说明。";
-        const copyBtn = document.getElementById("copy-tp");
-        copyBtn.onclick = () => navigator.clipboard?.writeText(tpCmd);
         document.getElementById("inspector").classList.add("open");
       },
       // 仅 ?debug=1 时会被调用：点击空白处显示吸附到的整数格点
