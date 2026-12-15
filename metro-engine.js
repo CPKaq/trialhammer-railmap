@@ -43,6 +43,8 @@ export class MetroMapEngine {
     this.scale = 1;
     this.translate = { x: 0, y: 0 };
     this.isDragging = false;
+    this.captured = false;
+    this.pointerId = null;
     this.dragStart = { x: 0, y: 0 };
     this.moved = false;
     this.data = null;
@@ -633,28 +635,45 @@ export class MetroMapEngine {
 
   _bindEvents() {
     this.svg.addEventListener("pointerdown", (e) => {
+      // 按下时不要立刻 setPointerCapture：捕获后桌面端 Chrome 会把随后的 click
+      // 重定向到 <svg>，车站/编号标签上的点击监听就收不到了（触屏不受影响）。
+      // 等移动超过阈值、确认是拖拽时再捕获，保证拖出画布也能继续平移。
       this.isDragging = true;
+      this.captured = false;
       this.moved = false;
+      this.pointerId = e.pointerId;
       this.dragStart = { x: e.clientX - this.translate.x, y: e.clientY - this.translate.y };
-      this.svg.setPointerCapture(e.pointerId);
     });
 
     this.svg.addEventListener("pointermove", (e) => {
-      if (!this.isDragging) return;
+      if (!this.isDragging || e.pointerId !== this.pointerId) return;
+
       const nx = e.clientX - this.dragStart.x;
       const ny = e.clientY - this.dragStart.y;
-      // 移动超过 3 px 视为拖拽，松开时不再当作点击取坐标
-      if (Math.abs(nx - this.translate.x) > 3 || Math.abs(ny - this.translate.y) > 3) {
+
+      if (!this.captured) {
+        if (Math.abs(nx - this.translate.x) <= 3 && Math.abs(ny - this.translate.y) <= 3) return;
+        this.captured = true;
         this.moved = true;
+        try {
+          this.svg.setPointerCapture(e.pointerId);
+        } catch (err) {
+          /* 指针已失效时忽略 */
+        }
       }
+
       this.translate.x = nx;
       this.translate.y = ny;
       this._applyTransform();
     });
 
-    this.svg.addEventListener("pointerup", () => {
+    const endDrag = (e) => {
+      if (e.pointerId !== this.pointerId) return;
       this.isDragging = false;
-    });
+      this.captured = false;
+    };
+    this.svg.addEventListener("pointerup", endDrag);
+    this.svg.addEventListener("pointercancel", endDrag);
 
     // 调试模式：点击空白处输出吸附到的整数格点（车站/标签会 stopPropagation，不受影响）
     this.svg.addEventListener("click", (e) => {

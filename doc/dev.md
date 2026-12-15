@@ -101,6 +101,10 @@ cell = round(user / gridSize)
 
 结果通过 `onPickCell(cell)` 回调交给页面渲染到左下角的 `#cell-readout`，同时 `console.log` 一份。车站与编号标签的点击会 `stopPropagation`，所以点它们不会触发取坐标。拖拽超过 3 px 时不触发，避免平移结束时的误报。
 
+## 指针捕获的坑
+
+`pointerdown` 时**不能**立刻 `setPointerCapture`：桌面端 Chrome 会把随后的 `click` 重定向到捕获元素（这里是 `<svg>`），车站 `<g>` 上的点击监听就永远收不到；触屏因为隐式捕获的目标本来就是按下的元素，所以手机上表现正常。现在的做法是移动超过 3 px、确认是拖拽后才捕获，拖出画布仍能继续平移。
+
 ## 扩展指引
 
 **加一个样式参数**（例如站名描边宽度）需要同步四处：
