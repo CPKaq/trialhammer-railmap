@@ -20,162 +20,189 @@
       "name": "梣",
       "pos": [0, 0],
       "pos2": [1, 0],
+      "mcCoords": [189, 24, 186],
       "label": { "dir": "left" }
     },
     {
       "id": "atelasi",
       "name": "阿特拉斯",
       "pos": [-2, -2],
+      "mcCoords": [68, 34, 48],
       "label": { "dir": "top" }
     },
     {
       "id": "cengongyequ",
       "name": "梣工业区",
       "pos": [0, 4],
+      "mcCoords": [242, 78, 719],
       "label": { "dir": "left" }
     },
     {
       "id": "kinokonomura",
       "name": "キノコの村",
       "pos": [-5, 6],
+      "mcCoords": [-270, 51, 781],
       "label": { "dir": "bottom" }
     },
     {
       "id": "fanxiang",
       "name": "饭香",
       "pos": [5, 4],
+      "mcCoords": [905, 53, 701],
       "label": { "dir": "righttop", "offset":[-12, 0] }
     },
     {
       "id": "kuyegang",
       "name": "枯叶港",
       "pos": [9, 4],
+      "mcCoords": [2176, 72, 401],
       "label": { "dir": "righttop", "offset":[-12, 0] }
     },
     {
       "id": "xingsongzhan",
       "name": "星凇站",
       "pos": [14, 4],
+      "mcCoords": [3412, 78, 526],
       "label": { "dir": "top" }
     },
     {
       "id": "haituzhen",
       "name": "海兔镇",
       "pos": [19, 6],
+      "mcCoords": [3624, 48, 1038],
       "label": { "dir": "right" }
     },
     {
       "id": "qingfengxiaozhu",
       "name": "清风小筑",
       "pos": [19, 8],
+      "mcCoords": [3390, 50, 1516],
       "label": { "dir": "right" }
     },
     {
       "id": "waiqicheng",
       "name": "外企城",
       "pos": [-15, -8],
+      "mcCoords": [-2251, 39, -2859],
       "label": { "dir": "top" }
     },
     {
       "id": "youwu",
       "name": "油屋",
       "pos": [-12, -8],
+      "mcCoords": [-1164, 47, -2707],
       "label": { "dir": "bottom" }
     },
     {
       "id": "zhaodi",
       "name": "沼底",
       "pos": [-9, -8],
+      "mcCoords": [-578, 47, -2715],
       "label": { "dir": "top" }
     },
     {
       "id": "heisenlindonghaian",
       "name": "黑森林东海岸",
       "pos": [-6, -8],
+      "mcCoords": [-553, 47, -2186],
       "label": { "dir": "bottom" }
     },
     {
       "id": "mogudao",
       "name": "蘑菇岛",
       "pos": [-3, -8],
+      "mcCoords": [147, 36, -2187],
       "label": { "dir": "top" }
     },
     {
       "id": "daxiangcheng",
       "name": "大象城",
       "pos": [0, -8],
+      "mcCoords": [887, 37, -2142],
       "label": { "dir": "bottom" }
     },
     {
       "id": "lingchuan",
       "name": "陵川",
       "pos": [3, -8],
+      "mcCoords": [887, 37, -1521],
       "label": { "dir": "top" }
     },
     {
       "id": "yingzhoufu",
       "name": "应州府",
       "pos": [6.5, -6.5],
+      "mcCoords": [1696, 44, -1332],
       "label": { "dir": "top" }
     },
     {
       "id": "daochengbei",
       "name": "岛城北",
       "pos": [8, -5],
+      "mcCoords": [2144, 33, -737],
       "label": { "dir": "righttop", "offset": [-24, 0] }
     },
     {
       "id": "daocheng",
       "name": "岛城",
       "pos": [9, -3],
+      "mcCoords": [2195, 50, -526],
       "label": { "dir": "right" }
     },
     {
       "id": "gushan",
       "name": "孤山",
       "pos": [9, 6],
+      "mcCoords": [2196, 81, 965],
       "label": { "dir": "right" }
     },
     {
       "id": "huxinting",
       "name": "湖心亭",
       "pos": [10, 8],
+      "mcCoords": [2196, 70, 1536],
       "label": { "dir": "bottom", "offset":[-12, 0] }
     },
     {
       "id": "kakasong",
       "name": "卡卡颂",
       "pos": [12, 10],
+      "mcCoords": [2642, 64, 2150],
       "label": { "dir": "right" }
     },
     {
       "id": "xingezhen",
       "name": "信鸽镇",
       "pos": [13.5, 11.5],
+      "mcCoords": [2688, 50, 2471],
       "label": { "dir": "right" }
     },
     {
       "id": "chengbao",
       "name": "城堡",
       "pos": [15, 13],
+      "mcCoords": [3136, 71, 2666],
       "label": { "dir": "left" }
     },
     {
       "id": "maimang",
       "name": "麦芒",
       "pos": [17, 14],
+      "mcCoords": [3332, 73, 2820],
       "label": { "dir": "bottom" }
     },
     {
       "id": "fengguncao",
       "name": "风滚草",
       "pos": [19, 14],
+      "mcCoords": [3707, 72, 2818],
       "label": { "dir": "bottom" }
     },
     {
       "id": "ninggemufu",
       "name": "宁格姆福",
       "pos": [-2, 3],
+      "mcCoords": [61, 42, 374],
       "label": { "dir": "left" }
     },
     {
@@ -183,54 +210,63 @@
       "name": "饭香北",
       "pos": [4, 1],
       "pos2": [5, 1],
+      "mcCoords": [900, 43, 377],
       "label": { "dir": "right" }
     },
     {
       "id": "jiliyasi",
       "name": "吉里亚斯",
       "pos": [4, -1],
+      "mcCoords": [900, 43, -146],
       "label": { "dir": "right" }
     },
     {
       "id": "nibacun",
       "name": "泥巴村",
       "pos": [4, -3],
+      "mcCoords": [900, 43, -669],
       "label": { "dir": "right" }
     },
     {
       "id": "yanyu",
       "name": "炎域",
       "pos": [5, -5],
+      "mcCoords": [1696, 33, -737],
       "label": { "dir": "topleft", "offset": [24, 0] }
     },
     {
       "id": "foguangsi",
       "name": "佛光寺",
       "pos": [10, -8],
+      "mcCoords": [1763, 42, -1500],
       "label": { "dir": "top" }
     },
     {
       "id": "yuqi",
       "name": "雨泣",
       "pos": [13, -8],
+      "mcCoords": [2339, 42, -1500],
       "label": { "dir": "bottom" }
     },
     {
       "id": "zuimenghongchen",
       "name": "醉梦红尘",
       "pos": [16, -8],
+      "mcCoords": [2601, 42, -1414],
       "label": { "dir": "top" }
     },
     {
       "id": "shilin",
       "name": "石林",
       "pos": [19, -8],
+      "mcCoords": [2601, 42, -1974],
       "label": { "dir": "bottom" }
     },
     {
       "id": "liweitanzhichu",
       "name": "利维坦之触",
       "pos": [22, -8],
+      "mcCoords": [2157, 42, -2202],
       "label": { "dir": "top" }
     },
     {
@@ -238,78 +274,91 @@
       "name": "帝国星港东",
       "pos": [25, -8],
       "pos2": [25, -9],
+      "mcCoords": [2157, 58, -2756],
       "label": { "dir": "bottom" }
     },
     {
       "id": "weina",
       "name": "维纳",
       "pos": [29, -8],
+      "mcCoords": [2186, 59, -3267],
       "label": { "dir": "top" }
     },
     {
       "id": "binglinghegu",
       "name": "冰凌河谷",
       "pos": [5, 6],
+      "mcCoords": [905, 52, 910],
       "label": { "dir": "left" }
     },
     {
       "id": "dongshankou",
       "name": "东山口",
       "pos": [5, 8],
+      "mcCoords": [1361, 53, 1330],
       "label": { "dir": "left" }
     },
     {
       "id": "sami",
       "name": "萨米",
       "pos": [5, 10],
+      "mcCoords": [1361, 53, 2030],
       "label": { "dir": "bottomright", "offset":[0, -12] }
     },
     {
       "id": "fufeng",
       "name": "扶风",
       "pos": [5, 12],
+      "mcCoords": [1361, 53, 3004],
       "label": { "dir": "left" }
     },
     {
       "id": "qiantan",
       "name": "浅滩",
       "pos": [2, 14],
+      "mcCoords": [148, 50, 3202],
       "label": { "dir": "bottom" }
     },
     {
       "id": "shenhaizhenbei",
       "name": "深海镇北",
       "pos": [-1, 14],
+      "mcCoords": [-628, 50, 3202],
       "label": { "dir": "top" }
     },
     {
       "id": "juzhao",
       "name": "巨沼",
       "pos": [-4, 14],
+      "mcCoords": [-1469, 50, 3202],
       "label": { "dir": "bottom" }
     },
     {
       "id": "xiliang",
       "name": "西凉",
       "pos": [-7, 14],
+      "mcCoords": [-2267, 50, 3202],
       "label": { "dir": "top" }
     },
     {
       "id": "hengnalanna",
       "name": "恒纳兰那",
       "pos": [-10, 14],
+      "mcCoords": [-2760, 50, 3202],
       "label": { "dir": "bottom" }
     },
     {
       "id": "yulin",
       "name": "郁林",
       "pos": [-14, 14],
+      "mcCoords": [-3145, 49, 3202],
       "label": { "dir": "top" }
     },
     {
       "id": "wangguobianjing",
       "name": "王国边境",
       "pos": [-17, 14],
+      "mcCoords": [-3851, 55, 3202],
       "label": { "dir": "bottom" }
     },
     {
@@ -317,18 +366,21 @@
       "name": "乔木镇",
       "pos": [-1, -5],
       "pos2": [-1, -4],
+      "mcCoords": [754, 33, -1071],
       "label": { "dir": "left", "offset": [0, -12] }
     },
     {
       "id": "waerdeng",
       "name": "瓦尔登",
       "pos": [11, -5],
+      "mcCoords": [2771, 33, -737],
       "label": { "dir": "top" }
     },
     {
       "id": "limingwan",
       "name": "黎明湾",
       "pos": [14, -5],
+      "mcCoords": [3464, 33, -737],
       "label": { "dir": "top" }
     },
     {
@@ -336,84 +388,98 @@
       "name": "齐贝林岛",
       "pos": [17, -5],
       "pos2": [17, -4],
+      "mcCoords": [3738, 33, -841],
       "label": { "dir": "bottom" }
     },
     {
       "id": "ningyupo",
       "name": "凝雨坡",
       "pos": [20, -5],
+      "mcCoords": [3738, 33, -1385],
       "label": { "dir": "top" }
     },
     {
       "id": "fusheng",
       "name": "浮生",
       "pos": [23, -5],
+      "mcCoords": [3738, 33, -1797],
       "label": { "dir": "bottom" }
     },
     {
       "id": "diguoxinggang",
       "name": "帝国星港",
       "pos": [27, -11],
+      "mcCoords": [1870, 69, -2737],
       "label": { "dir": "right" }
     },
     {
       "id": "yubeng",
       "name": "雨崩",
       "pos": [2, 10],
+      "mcCoords": [239, 79, 2207],
       "label": { "dir": "top"}
     },
     {
       "id": "baienan",
       "name": "白垩南",
       "pos": [-1, 10],
+      "mcCoords": [-140, 82, 1510],
       "label": { "dir": "bottom"}
     },
     {
       "id": "xiaernan",
       "name": "夏尔南",
       "pos": [-4, 10],
+      "mcCoords": [-954, 82, 1510],
       "label": { "dir": "top"}
     },
     {
       "id": "suilangjiao",
       "name": "碎浪礁·养老院",
       "pos": [-7, 10],
+      "mcCoords": [-1655, 92, 1424],
       "label": { "dir": "bottom"}
     },
     {
       "id": "zongzigongshe",
       "name": "粽子公社",
       "pos": [-10, 10],
+      "mcCoords": [-1831, 88, 1825],
       "label": { "dir": "top"}
     },
     {
       "id": "miaoshi",
       "name": "庙石",
       "pos": [-12, 12],
+      "mcCoords": [-2779, 82, 2295],
       "label": { "dir": "left"}
     },
     {
       "id": "heishuiyingdi",
       "name": "黑水营地",
       "pos": [-12, 15],
+      "mcCoords": [-2779, 75, 3291],
       "label": { "dir": "bottom"}
     },
     {
       "id": "modichuansongmen",
       "name": "末地传送门",
       "pos": [2, -4],
+      "mcCoords": [1109, 5, -864],
       "label": { "dir": "bottom"}
     },
     {
       "id": "dangaozhen",
       "name": "蛋糕镇",
       "pos": [-7, -4],
+      "mcCoords": [-1629, 71, -1048],
       "label": { "dir": "bottom"}
     },
     {
       "id": "qianfangang",
       "name": "千帆港",
       "pos": [-12, -4],
+      "mcCoords": [-2262, 85, -714],
       "label": { "dir": "bottom"}
     }
   ],
